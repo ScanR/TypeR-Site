@@ -9,7 +9,7 @@ export default function Footer({ base = "" }: { base?: string }) {
             To be continued
           </a>
           <p className="foot__credit">
-            Free under the MIT license. Built on <a href={LINKS.typertools}>TyperTools</a> by Swirt, maintained by Team ScanR.
+            Free and open source under the MIT licence. Built on <a href={LINKS.typertools}>TyperTools</a> by Swirt, maintained by Team ScanR.
           </p>
           <nav className="foot__legal" aria-label="Legal">
             <a href={LINKS.terms}>Terms of Use</a>

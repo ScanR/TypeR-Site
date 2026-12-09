@@ -1,29 +1,50 @@
-import { STORY_STEPS } from "../data/content";
+import type { ReactNode } from "react";
+import type { Step } from "../data/content";
 
-export default function Story() {
+// The scroll story: a clip stays on screen while the steps go by, and each step plays its own.
+// useScrollChoreography drives it (#scene, .step, .reel__clip). One per page.
+export default function Story({
+  id,
+  title,
+  sub,
+  tate,
+  steps,
+  width,
+  height,
+  children,
+}: {
+  id: string;
+  title: ReactNode;
+  sub: ReactNode;
+  tate: string;
+  steps: Step[];
+  width: number;
+  height: number;
+  children?: ReactNode;
+}) {
   return (
-    <section className="story" id="new" aria-labelledby="new-title">
+    <section className="story" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <header className="story__head">
-          <span className="tate" aria-hidden="true">第三話</span>
+          <span className="tate" aria-hidden="true">{tate}</span>
           <div>
-            <h2 className="h2" id="new-title">
-              What's new in 3.0
+            <h2 className="h2" id={`${id}-title`}>
+              {title}
             </h2>
-            <p className="sub">Filmed in Photoshop on real pages, sped up a little.</p>
+            <p className="sub">{sub}</p>
           </div>
         </header>
 
         <div className="story__grid">
           <div className="story__scene">
-            <div className="reel" id="scene" data-step="0" aria-hidden="true">
-              {STORY_STEPS.map((s) => (
+            <div className="reel" id="scene" data-step="0" aria-hidden="true" style={{ aspectRatio: `${width} / ${height}` }}>
+              {steps.map((s) => (
                 <video
                   className="reel__clip"
                   src={`/videos/${s.clip}.mp4`}
                   poster={`/videos/${s.clip}.jpg`}
-                  width={1440}
-                  height={776}
+                  width={width}
+                  height={height}
                   muted
                   loop
                   playsInline
@@ -33,17 +54,17 @@ export default function Story() {
               ))}
             </div>
             <ol className="story__dots" aria-hidden="true">
-              {STORY_STEPS.map((s) => (
+              {steps.map((s) => (
                 <li key={s.n} />
               ))}
             </ol>
           </div>
 
           <ol className="story__steps">
-            {STORY_STEPS.map((s) => (
+            {steps.map((s) => (
               <li className="step" data-step={s.n} key={s.n}>
                 <h3>
-                  <span className="badge badge--soft">New in 3.0</span>
+                  {s.badge && <span className="badge badge--soft">{s.badge}</span>}
                   {s.title}
                 </h3>
                 <p>{s.body}</p>
@@ -51,6 +72,7 @@ export default function Story() {
             ))}
           </ol>
         </div>
+        {children}
       </div>
     </section>
   );

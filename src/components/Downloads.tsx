@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LINKS } from "../data/content";
 import { AppleIcon, LinuxIcon, WindowsIcon } from "./OsIcons";
 
-// The Download buttons open this choice: the Photoshop extension, or TypeR Studio.
+// The Download buttons open this choice: TypeR Studio, or the Photoshop extension.
 // `openDownloads()` can be called from anywhere; the dialog lives in the nav, on every page.
 const EVENT = "typer-downloads";
 
@@ -24,9 +24,9 @@ const STUDIO: { id: Os; label: string; system: string; kind: string; detail: str
 ];
 
 const NOTES: Record<"mac" | "win" | "linux", string> = {
-  mac: "Signed and notarized. Not sure which Mac you have? Apple menu > About This Mac: a Chip line means Apple chip, a Processor line means Intel.",
-  win: "If SmartScreen stops it, choose More info, then Run anyway.",
-  linux: "The AppImage runs on any distribution and updates itself; the .deb is for Ubuntu and Debian.",
+  mac: "Signed and notarised. Not sure which Mac you have? Apple menu > About This Mac: Chip means Apple chip, Processor means Intel.",
+  win: "If Windows SmartScreen warns you, click More info, then Run anyway.",
+  linux: "The AppImage runs on any distribution and updates itself; pick .deb for Ubuntu and Debian.",
 };
 const familyOf = (os: Os) => (os.startsWith("mac") ? "mac" : os.startsWith("linux") ? "linux" : os === "win" ? "win" : "");
 
@@ -50,12 +50,50 @@ function useOs(): Os {
   return os;
 }
 
-export default function Downloads({ base = "" }: { base?: string }) {
-  const ref = useRef<HTMLDialogElement>(null);
+// TypeR Studio's downloads: this computer's, big, then the other systems as small chips.
+// In the dialog, and in the Get TypeR Studio band of the home page.
+export function StudioPicker() {
   const os = useOs();
   const mine = STUDIO.find((s) => s.id === os);
   const others = STUDIO.filter((s) => s !== mine);
   const family = familyOf(os);
+  return (
+    <>
+      <div className="downloads__links">
+        {mine && (
+          <a className="btn btn--fill btn--block downloads__primary" href={mine.href} aria-label={`Download for ${mine.label}`}>
+            <mine.Icon className="downloads__icon" />
+            <span className="downloads__primary-text">
+              <span>Download for {mine.system}</span>
+              <small>{mine.detail}</small>
+            </span>
+          </a>
+        )}
+        <p className="downloads__others-title">{mine ? "Other systems" : "Choose your system"}</p>
+        <div className={`downloads__others${mine ? "" : " downloads__others--all"}`}>
+          {others.map((s) => (
+            <a key={s.id} className="downloads__chip" href={s.href} aria-label={s.label}>
+              <s.Icon className="downloads__icon" />
+              <span>
+                {s.system === s.kind ? s.system : (
+                  <>
+                    {s.system} <span className="downloads__chip-kind">{s.kind}</span>
+                  </>
+                )}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <p className="downloads__fine">
+        {family ? NOTES[family] : "On Windows, if SmartScreen warns you, click More info, then Run anyway. On Linux, the AppImage runs on any distribution and updates itself; pick .deb for Ubuntu and Debian."}
+      </p>
+    </>
+  );
+}
+
+export default function Downloads({ base = "" }: { base?: string }) {
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dlg = ref.current;
@@ -81,52 +119,28 @@ export default function Downloads({ base = "" }: { base?: string }) {
         Download TypeR
       </h2>
       <div className="downloads__grid">
+        <section className="downloads__option downloads__option--main">
+          <h3>
+            <img className="downloads__app" src="/images/studio/icon.png" alt="" width={32} height={32} />
+            TypeR Studio
+          </h3>
+          <p>The free app made for typesetting and cleaning, with TypeR built in. No Photoshop needed: it opens and saves real PSD files.</p>
+          <StudioPicker />
+          <p className="downloads__fine">
+            Rather not install anything? <a href={LINKS.web}>Try it in your browser</a>.
+          </p>
+        </section>
+
         <section className="downloads__option">
           <h3>TypeR for Photoshop</h3>
-          <p>The extension, right in Photoshop 2025 or later, with a Legacy edition back to CC 2015.</p>
+          <p>Staying in Photoshop? Get the native extension for 2025+, or the Legacy edition back to CC 2015.</p>
           <div className="downloads__links">
-            <a className="btn btn--fill btn--block" href={base + "#install"} onClick={() => ref.current?.close()}>
+            <a className="btn btn--line btn--block" href={base + "#install"} onClick={() => ref.current?.close()}>
               Install the extension
             </a>
           </div>
           <p className="downloads__fine">
             One command, or <a href={LINKS.download}>the ZIP</a>. Windows and macOS.
-          </p>
-        </section>
-
-        <section className="downloads__option">
-          <h3>
-            TypeR Studio <span className="badge badge--soft">New</span>
-          </h3>
-          <p>A free, lightweight Photoshop-like app made for lettering. No Photoshop needed: it opens and saves PSD files, with the TypeR panel built in.</p>
-          <div className="downloads__links">
-            {mine && (
-              <a className="btn btn--fill btn--block downloads__primary" href={mine.href} aria-label={`Download for ${mine.label}`}>
-                <mine.Icon className="downloads__icon" />
-                <span className="downloads__primary-text">
-                  <span>Download for {mine.system}</span>
-                  <small>{mine.detail}</small>
-                </span>
-              </a>
-            )}
-            <p className="downloads__others-title">{mine ? "Other systems" : "Choose your system"}</p>
-            <div className={`downloads__others${mine ? "" : " downloads__others--all"}`}>
-              {others.map((s) => (
-                <a key={s.id} className="downloads__chip" href={s.href} aria-label={s.label}>
-                  <s.Icon className="downloads__icon" />
-                  <span>
-                    {s.system === s.kind ? s.system : (
-                      <>
-                        {s.system} <span className="downloads__chip-kind">{s.kind}</span>
-                      </>
-                    )}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-          <p className="downloads__fine">
-            {family ? NOTES[family] : "On Windows, if SmartScreen stops it, choose More info, then Run anyway. On Linux, the AppImage runs on any distribution and updates itself; the .deb is for Ubuntu and Debian."}
           </p>
         </section>
       </div>

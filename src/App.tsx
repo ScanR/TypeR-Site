@@ -3,12 +3,17 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Trailer from "./components/Trailer";
 import Story from "./components/Story";
+import Switch from "./components/Switch";
+import StudioTools from "./components/StudioTools";
+import GetStudio from "./components/GetStudio";
+import Extension from "./components/Extension";
 import Toolkit from "./components/Toolkit";
 import Install from "./components/Install";
 import Help from "./components/Help";
 import News from "./components/News";
 import Footer from "./components/Footer";
 import { Toaster } from "./lib/toast";
+import { STUDIO_STEPS } from "./data/content";
 import { useScrollChoreography } from "./hooks/useScrollChoreography";
 
 export default function App() {
@@ -27,8 +32,20 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <Switch />
+        <Story
+          id="studio"
+          tate="バン"
+          title="See TypeR Studio in action"
+          sub="Real clips, filmed in the app on real manga pages. From raw scan to finished chapter without opening Photoshop."
+          steps={STUDIO_STEPS}
+          width={1120}
+          height={700}
+        />
+        <StudioTools />
+        <GetStudio />
+        <Extension />
         <Trailer />
-        <Story />
         <Toolkit />
         <Install />
         <Help />

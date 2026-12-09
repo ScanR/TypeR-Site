@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import CopyButton from "./CopyButton";
 import { reducedMotion } from "../lib/motion";
-import { FAQ, LINKS } from "../data/content";
+import { FAQ, FAQ_STUDIO, LINKS } from "../data/content";
 
 function FaqItem({ q, a, code }: { q: string; a: string; code?: string }) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -56,16 +56,25 @@ export default function Help() {
       <div className="wrap help__grid">
         <div>
           <h2 className="h2" id="help-title">
-            Help
+            Questions and help
           </h2>
           <p className="sub">
-            Still stuck? Ask on <a href={LINKS.discord}>Discord</a> or <a href={LINKS.issues}>open an issue</a>.
+            Still stuck, or spotted a bug? Ask on <a href={LINKS.discord}>Discord</a> or <a href={LINKS.issues}>open an issue</a>.
           </p>
         </div>
-        <div className="faq">
-          {FAQ.map((item) => (
-            <FaqItem key={item.q} {...item} />
-          ))}
+        <div className="faqs">
+          <h3 className="faq__group">TypeR Studio</h3>
+          <div className="faq">
+            {FAQ_STUDIO.map((item) => (
+              <FaqItem key={item.q} {...item} />
+            ))}
+          </div>
+          <h3 className="faq__group">TypeR for Photoshop</h3>
+          <div className="faq">
+            {FAQ.map((item) => (
+              <FaqItem key={item.q} {...item} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

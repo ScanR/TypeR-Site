@@ -136,12 +136,12 @@ export default function Trailer() {
 
   return (
     <section className="trailer" id="trailer" aria-labelledby="trailer-title">
-      <div className="wrap">
+      <div className="wrap trailer__grid">
         <header className="trailer__head">
           <h2 className="h2" id="trailer-title">
             The 3.0 trailer
           </h2>
-          <p className="sub">Under two minutes, sound on.</p>
+          <p className="sub">Every major addition in TypeR 3.0 for Photoshop, packed into under two minutes. Turn your sound on.</p>
         </header>
 
         <div

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import CopyButton from "./CopyButton";
 import { INSTALL, LINKS } from "../data/content";
-import { openDownloads } from "./Downloads";
 
 type Os = "win" | "mac";
 
@@ -30,9 +29,9 @@ export default function Install() {
         <header className="install__head">
           <div>
             <h2 className="h2" id="install-title">
-              Install TypeR
+              Install TypeR for Photoshop
             </h2>
-            <p className="sub">One command. The installer finds your Photoshop and recommends the edition made for it, the new TypeR (UXP) or Legacy (CEP).</p>
+            <p className="sub">One command does the whole setup. The installer detects your Photoshop and picks the right edition: the new TypeR (UXP) or Legacy (CEP).</p>
           </div>
         </header>
 
@@ -68,7 +67,7 @@ export default function Install() {
                   </pre>
                 </div>
               </li>
-              <li>Choose your edition with the arrow keys and press Enter.</li>
+              <li>Pick your edition with the arrow keys and press Enter.</li>
               <li>
                 In Photoshop, open <b>Plugins › TypeR › TypeR</b>, or <b>Window › Extensions › TypeR</b> for Legacy.
               </li>
@@ -77,29 +76,29 @@ export default function Install() {
             {os === "mac" && (
               <div className="rosetta">
                 <p className="rosetta__title">New TypeR on Apple Silicon: turn Rosetta off</p>
-                <p className="rosetta__text">The new TypeR runs natively, and Photoshop is at its fastest without Rosetta. Intel Macs can skip this.</p>
+                <p className="rosetta__text">The new TypeR runs natively, and Photoshop is fastest without Rosetta. Intel Macs can skip this.</p>
                 <ol className="steps">
                   <li>Quit Photoshop.</li>
                   <li>
-                    In Finder, open <b>Applications › Adobe Photoshop</b> and select the <b>Adobe Photoshop</b> app inside, not the folder.
+                    In Finder, open <b>Applications › Adobe Photoshop</b> and select the <b>Adobe Photoshop</b> app inside (not the folder).
                   </li>
                   <li>
-                    Choose <b>File › Get Info</b> and untick <b>Open using Rosetta</b>. If the box isn't there, go to the next step.
+                    Open <b>File › Get Info</b> and untick <b>Open using Rosetta</b>. If the option isn't there, move to the next step.
                   </li>
                   <li>
-                    Open Photoshop from that usual icon. If you used Legacy before, don't use the <b>Adobe Photoshop (TypeR)</b> launcher and take it out of your Dock: it always starts Photoshop with Rosetta.
+                    Launch Photoshop from its normal icon. If you used Legacy before, remove the <b>Adobe Photoshop (TypeR)</b> launcher from your Dock: it always forces Rosetta.
                   </li>
                   <li>
-                    To check, open <b>Activity Monitor</b> and find Adobe Photoshop in the <b>CPU</b> tab: the <b>Kind</b> column should say <b>Apple</b>, not Intel.
+                    To confirm, open <b>Activity Monitor</b> and check Adobe Photoshop under the <b>CPU</b> tab: <b>Kind</b> should say <b>Apple</b>, not Intel.
                   </li>
                 </ol>
-                <p className="rosetta__text">Without Rosetta, the Legacy panel no longer appears in Photoshop 2026 and later.</p>
+                <p className="rosetta__text">Note: without Rosetta, the Legacy panel no longer appears in Photoshop 2026 and later.</p>
               </div>
             )}
           </div>
 
           <div className="dl">
-            <p className="dl__title">Or use the ZIP</p>
+            <p className="dl__title">Or install from the ZIP</p>
             <a className="btn btn--line btn--block" href={LINKS.download}>
               Download TypeR 3.0
             </a>
@@ -114,26 +113,23 @@ export default function Install() {
                   </>
                 ) : (
                   <>
-                    Open Terminal in the folder and run <code>bash install_mac.command</code>.
+                    Open Terminal in that folder and run <code>bash install_mac.command</code>.
                   </>
                 )}
               </li>
             </ol>
-            <p className="fine">Coming from 2.x? Your styles, profiles and settings are imported on first start.</p>
+            <p className="fine">Upgrading from 2.x? Your styles, profiles and settings carry over on first launch.</p>
           </div>
         </div>
 
         <div className="webcard">
           <div>
-            <p className="dl__title">No Photoshop? Use TypeR Studio</p>
-            <p className="webcard__text">A free, lightweight Photoshop-like app made for lettering, with the real TypeR panel built in. It opens and saves PSD files, and everything stays on your computer. Rather not install anything? The web version runs right in your browser.</p>
+            <p className="dl__title">Use both side by side</p>
+            <p className="webcard__text">In TypeR 3.0.2 and later, Open in TypeR Studio sends your pages and script straight over for cleaning or Flow-mode typesetting. Click Open in Photoshop inside Studio to send them back.</p>
           </div>
           <div className="webcard__cta">
-            <a className="btn btn--fill" href="#install" onClick={openDownloads}>
-              Download TypeR Studio
-            </a>
-            <a className="btn btn--line" href={LINKS.web}>
-              Online web version
+            <a className="btn btn--line" href="#get">
+              Get TypeR Studio
             </a>
           </div>
         </div>

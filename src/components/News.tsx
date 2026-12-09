@@ -8,9 +8,9 @@ export default function News() {
       <div className="wrap help__grid">
         <div>
           <h2 className="h2" id="news-title">
-            News
+            Latest updates
           </h2>
-          <p className="sub">Every update, in detail.</p>
+          <p className="sub">Every release, new tool and fix, in detail.</p>
           <a className="btn btn--line btn--sm news__all" href={LINKS.news}>
             All news
           </a>

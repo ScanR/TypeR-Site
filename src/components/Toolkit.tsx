@@ -21,9 +21,9 @@ export default function Toolkit() {
       <div className="wrap toolkit__grid">
         <div className="toolkit__intro">
           <h2 className="h2" id="toolkit-title">
-            Also in the panel
+            Everything packed into the panel
           </h2>
-          <p className="sub">Everything that made 2.x worth installing is still there, plus a few new tools.</p>
+          <p className="sub">Every feature that made 2.x essential, plus the new 3.0 tools. TypeR Studio has all of it built right in.</p>
           <button className="media" type="button" onClick={openLightbox} aria-label="Open the style management footage">
             <img src="/images/style.gif" alt="Managing styles and folders in the TypeR panel" loading="lazy" width={864} height={617} />
             <span className="media__cap">Style management, filmed on 2.x</span>

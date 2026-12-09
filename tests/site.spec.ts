@@ -43,7 +43,7 @@ test("the web version replaces the demo", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Try it on a page" })).toHaveCount(0);
   await expect(page.locator("#nav-links").getByRole("link", { name: "Web version" })).toHaveAttribute("href", "/web/");
 
-  await page.locator(".hero__cta").getByRole("link", { name: "Online web version" }).click();
+  await page.locator(".hero__cta").getByRole("link", { name: "Open in your browser" }).click();
   await expect(page).toHaveURL(/\/web\/$/);
   await expect(page.locator(".mbar__logo")).toBeVisible();
 });
@@ -57,7 +57,7 @@ test("the web version doesn't take the former site's i18n.js from the cache", as
 
 test("the tour is gone from the story", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".step")).toHaveCount(5);
+  await expect(page.locator(".step")).toHaveCount(6);
   await expect(page.getByText("Learn it by doing it")).toHaveCount(0);
   await expect(page.locator(".ring, .guide")).toHaveCount(0);
 });
@@ -65,7 +65,10 @@ test("the tour is gone from the story", async ({ page }) => {
 test("the trailer loads nothing until it is played, with sound", async ({ page }) => {
   await page.goto("/");
   const video = page.locator(".trailer video");
-  await expect(page.locator("main > section").nth(1)).toHaveId("trailer");
+  // TypeR Studio comes first; the trailer of the Photoshop extension follows its section
+  await expect(page.locator("main > section").nth(1)).toHaveId("why");
+  await expect(page.locator("main > section").nth(2)).toHaveId("studio");
+  await expect(page.locator("#photoshop + #trailer")).toHaveCount(1);
   await expect(video).toHaveAttribute("preload", "none");
   expect(await video.evaluate((v: HTMLVideoElement) => [v.readyState, v.controls])).toEqual([0, false]);
 
@@ -130,7 +133,7 @@ test("the story plays the clip of the current step", async ({ page }) => {
   await page.goto("/");
   await page.locator(".step").nth(2).scrollIntoViewIfNeeded();
   const clip = page.locator(".reel__clip.is-on");
-  await expect(clip).toHaveAttribute("src", "/videos/textshaper.mp4");
+  await expect(clip).toHaveAttribute("src", "/videos/news/studio-generative-fill.mp4");
   await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.2);
   const paused = await page.locator(".reel__clip:not(.is-on)").evaluateAll((all: HTMLVideoElement[]) => all.every((v) => v.paused));
   expect(paused).toBe(true);
@@ -158,9 +161,7 @@ test("install: the command of each system, then the installers", async ({ page, 
   await expect(install.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("get.sh | bash");
 
-  await expect(install.getByRole("link", { name: "Online web version" })).toHaveAttribute("href", "/web/");
-  await install.getByRole("link", { name: "Download TypeR Studio" }).click();
-  await expect(page.getByRole("dialog", { name: "Download TypeR" })).toBeVisible();
+  await expect(install.getByRole("link", { name: "Get TypeR Studio" })).toHaveAttribute("href", "#get");
 });
 
 test("one download, socials in the nav", async ({ page }) => {
@@ -175,7 +176,7 @@ test("one download, socials in the nav", async ({ page }) => {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await button.click();
     await expect(downloads).toBeVisible();
-    await expect(downloads).toContainText("free, lightweight Photoshop-like app made for lettering");
+    await expect(downloads).toContainText("The free app made for typesetting");
     await expect(downloads.getByRole("link", { name: "the ZIP" })).toHaveAttribute("href", DOWNLOAD);
     const studio = "https://github.com/ScanR/TypeR-Studio/releases/latest/download/";
     // The tests run in Chrome on a Mac with an Apple chip: that one is the big button
@@ -244,9 +245,9 @@ test.describe("TypeR Studio's big download button follows the visitor's system",
   });
 });
 
-test("new in 3.0 badges", async ({ page }) => {
+test("the New badges, of TypeR Studio and of 3.0", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".step .badge")).toHaveCount(5);
+  await expect(page.locator(".step .badge")).toHaveCount(3);
   for (const tool of ["Font FindeR", "Contextual alternates", "Conditional refont", "Right-to-left"]) {
     await expect(page.locator(".tools dt", { hasText: tool }).locator(".badge")).toHaveText("New");
   }
@@ -258,7 +259,7 @@ test.describe("news", () => {
   test("the home page leads to the news", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#news .postlist li")).toHaveCount(3);
-    await expect(page.locator(".hero__version a")).toHaveAttribute("href", POST);
+    await expect(page.locator(".hero__version a")).toHaveAttribute("href", "/news/typer-studio-flow-mode/");
     await page.locator("#nav-links").getByRole("link", { name: "News" }).click();
     await expect(page).toHaveURL(/\/news\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "News" })).toBeVisible();
